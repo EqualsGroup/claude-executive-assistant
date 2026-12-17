@@ -13,7 +13,9 @@ permissions:
 jobs:
   public-ai-quality-gate:
     if: ${{ true }}
-    runs-on: ubuntu-latest
+    runs-on:
+      - runs-on=${{ github.run_id }}-${{ github.run_attempt }}
+      - runner=x64-runner
     timeout-minutes: 10
     steps:
       - name: Assess public pull-request evidence
