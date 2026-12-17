@@ -12,7 +12,11 @@ jobs:
   test:
     runs-on:
       - runs-on=${{ github.run_id }}-${{ github.run_attempt }}
-      - runner=x64-runner
+      - image=ubuntu26-full-x64
+      - retry=when-interrupted
+      - spot=price-capacity-optimized
+      - family=t3.medium+t3.large+t3.xlarge+t3.2xlarge+t3a.medium+t3a.large+t3a.xlarge+t3a.2xlarge+t8i.medium+c4*+c5*+c6i*+c6a*+c7i*+c7a*+c8i*+c8a*+m4*+m5*+m6i*+m6a*+m7i*+m7a*+m8i*+m8a*+r4*+r5*+r6i*+r6a*+r7i*+r7a*+r8i*+r8a*+z1d*
+      - cpu=2+8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
